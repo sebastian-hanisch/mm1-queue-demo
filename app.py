@@ -55,6 +55,17 @@ ein einzelner Simulationslauf von der Formel abweicht, wie lange man simulieren 
 Abfertigungsdauer nicht exponentiell ist.
 """
 )
+
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/mm1-warteschlange-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Stellen Sie sich das Gate eines Containerterminals mit nur einer Abfertigungsspur vor. Die Lkw treffen zufällig ein, und jede Abfertigung dauert mal kürzer, mal länger. Wer warten muss, stellt sich hinten an. Entscheidend ist die **Auslastung**, also der Anteil der Zeit, in dem die Spur im Mittel belegt ist. Je näher sie an die volle Auslastung kommt, desto schneller wächst die Wartezeit: erst langsam, dann immer steiler, und bei voller Auslastung wächst die Schlange ohne Grenze. Die Demo stellt die Formel neben eine Simulation, die dasselbe Gate Lkw für Lkw nachspielt. Ein einzelner Lauf kann dabei deutlich neben der Formel liegen.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/mm1-warteschlange-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
 st.caption(
     "Erstes Stück der Linie „Warteschlangentheorie und Simulation“: jedes Folgestück hebt genau EINE der Annahmen "
     "unter „Wo die Annahmen enden“ auf."
@@ -325,6 +336,25 @@ st.caption(
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/mm1-warteschlange-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind die Ankunftsrate $\lambda$ und die Abfertigungsrate $\mu$ eines Gates mit einer Spur. Gesucht sind die mittlere Zahl der Lkw im System und die mittlere Wartezeit in Abhängigkeit von der Auslastung $\rho$.
+
+| Symbol | Bedeutung |
+|---|---|
+| $\lambda$, $\mu$ | Ankunftsrate und Abfertigungsrate (Lkw je Zeiteinheit) |
+| $\rho = \lambda/\mu$ | Auslastung der Spur (Gleichgewicht nur für $\rho < 1$) |
+| $\pi_n$ | Wahrscheinlichkeit, dass auf lange Sicht $n$ Lkw im System sind |
+| $L$, $L_q$ | mittlere Zahl der Lkw im System bzw. in der Schlange |
+| $W$, $W_q$ | mittlere Verweilzeit bzw. mittlere Wartezeit in der Schlange |
+| $W_k$, $S_k$ | Wartezeit und Abfertigungsdauer des $k$-ten Lkw |
+| $A_{k+1}$ | Abstand zwischen der Ankunft des $k$-ten und des $(k+1)$-ten Lkw |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/mm1-warteschlange-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Modell** (Kendall-Notation M/M/1): Ankünfte bilden einen Poisson-Prozess mit Rate $\lambda$, Abfertigungsdauern sind
