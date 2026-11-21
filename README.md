@@ -32,7 +32,7 @@ Details und Herleitung im 📐-Expander der App.
 
 ## Methodik
 
-- **Ereignissimulation** (`mm1_simulation.py`): Ereignisliste mit Ankünften und Abgängen, je Ereignistyp ein Handler,
+- **Ereignisdiskrete Simulation** (`mm1_simulation.py`): Ereignisliste mit Ankünften und Abgängen, je Ereignistyp ein Handler,
   Start mit leerem Gate. Zufall aus einem Ganzzahl-Generator (SplitMix64) statt numpy: numpy garantiert keine über
   Versionen stabilen Zufallsströme, die CI installiert aber wöchentlich die neueste Version.
 - **Lindley-Rekursion** als zweite, unabhängige Rechnung derselben Wartezeiten (ohne Ereignisliste, aus denselben
@@ -53,7 +53,7 @@ Alle Zahlen stehen in `tests/test_claims.py`; Zeiten bei 3 min mittlerer Abferti
 | Was sagt die Formel? | ρ = 50 %: im Mittel 1 Lkw im System, 3 min Wartezeit. ρ = 90 %: **9 Lkw, 27 min**. ρ = 97 %: **32.3 Lkw, 97 min**. |
 | Was bringt mehr Kapazität? | Bei ρ = 90 % senkt eine um 10 % schnellere Abfertigung (ρ → 81.8 %) die Schlange von 9.0 auf **4.5** Lkw (−50 %). |
 | Gilt Little's Gesetz im Lauf? | **Exakt** auf jedem simulierten Pfad, auch bei Überlast (Fläche unter N(t) = Summe der Verweilzeiten). |
-| Stimmen Ereignissimulation und Lindley-Rekursion überein? | Ja, Kunde für Kunde (Abweichung < 10⁻⁶ min). |
+| Stimmen ereignisdiskrete Simulation und Lindley-Rekursion überein? | Ja, Kunde für Kunde (Abweichung < 10⁻⁶ min). |
 | Wie weit liegt ein Einzellauf von der Formel? | Standardfall (Seed 35, 10 000 Lkw): **7.73 statt 9.00** Lkw (−14 %), Wartezeit 23.0 statt 27.0 min (−15 %). Das ist typisch, kein Ausreißer (nächste Zeile). |
 | Wie stark streut ein Lauf? | Relative Standardabweichung der Wartezeit bei 10 000 Lkw: ρ = 50 % **±5 %**, ρ = 90 % **±18 %**, ρ = 97 % **±51 %**. Mit 50 000 Lkw: ρ = 90 % ±10 %, ρ = 97 % ±30 %. |
 | Unterschätzt der leere Start die Schlange? | Bei ρ = 97 % ja: im Mittel **−47 %** bei 1 000 Lkw, −11 % bei 10 000, bei 50 000 nicht mehr vom Rauschen zu trennen. Bei ρ = 50 % liegt sie in jeder Lauflänge unter 5 %. |
@@ -142,7 +142,7 @@ Gegenbeispiel mit fester Dauer), zeitabhängige Ankunftsraten, Prioritäten, Net
 
 94 Tests, rund 50 s (davon `test_oracle_queue.py`: Wartezeit-Verteilung als Erlang-Mischung und die Simulation gegen eine Kunde-für-Kunde-Rechnung): Formeln gegen Handrechnung und die abgeschnittene Geburts-Sterbe-Kette, Simulation gegen eine von
 Hand gerechnete Drei-Lkw-Instanz (Wartezeiten, ∫N dt, Zeit je Zustand, Treppenkurve), Generator gegen die Referenzfolge,
-Ereignissimulation gegen Lindley-Rekursion, Little's Gesetz als Pfadidentität, Auswertungsfunktionen von Hand, Vollständigkeit
+Ereignisdiskrete Simulation gegen Lindley-Rekursion, Little's Gesetz als Pfadidentität, Auswertungsfunktionen von Hand, Vollständigkeit
 der vorgerechneten Datei, Presets/Permalink, AppTest-Rauchtests (Standard, jedes Preset, Überlast, Randwerte, Permalink-
 Grenzen, Würfel-Knopf) und `test_claims.py` für jede Zahl dieser README.
 
@@ -152,7 +152,7 @@ Grenzen, Würfel-Knopf) und `test_claims.py` für jede Zahl dieser README.
 |---|---|
 | `app.py` | Streamlit-Oberfläche |
 | `mm1_formulas.py` | geschlossene Formeln (M/M/1, Gegenbeispiel M/D/1) |
-| `mm1_simulation.py` | Generator, Ereignissimulation mit Handlern, Lindley-Rekursion |
+| `mm1_simulation.py` | Generator, ereignisdiskrete Simulation mit Handlern, Lindley-Rekursion |
 | `mm1_evaluation.py` | Kennzahlen, Verteilungen, Little-Gegenprobe, Messreihen-Funktionen |
 | `generate_precomputed.py` | rechnet die Messreihen vor → `precomputed_sweep.json` |
 | `mm1_visualization.py` | Plotly-Abbildungen (Achsen gesperrt) |

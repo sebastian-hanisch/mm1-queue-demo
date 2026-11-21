@@ -10,7 +10,7 @@ Aufbau nach Einheiten (je Ereignistyp ein Handler, kein versteckter Zustand):
 Zufall nur über einen übergebenen `SplitMix64` (reine Ganzzahl-Arithmetik, Portfolio-Konvention): numpy
 garantiert keine über Versionen stabilen Zufallsströme, die CI installiert aber wöchentlich die neueste Version.
 Je Kunde werden in fester Reihenfolge (Zwischenankunftszeit, Bedienzeit) gezogen - dadurch liefern
-Ereignissimulation und Lindley-Rekursion Zahl für Zahl dieselben Wartezeiten.
+Ereignisdiskrete Simulation und Lindley-Rekursion Zahl für Zahl dieselben Wartezeiten.
 """
 
 import heapq

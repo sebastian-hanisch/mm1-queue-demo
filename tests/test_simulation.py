@@ -1,4 +1,4 @@
-"""Simulation: Zufallsgenerator, Mini-Instanz von Hand gerechnet, Ereignissimulation gegen Lindley-Rekursion,
+"""Simulation: Zufallsgenerator, Mini-Instanz von Hand gerechnet, ereignisdiskrete Simulation gegen Lindley-Rekursion,
 Little's Gesetz als Pfadidentität."""
 
 import pytest

@@ -381,7 +381,7 @@ Ganzzahl-Zufallsgenerator (SplitMix64) per Inversion $-\ln(1-u)/\text{Rate}$. Zu
 **Lindley-Rekursion** $W_{k+1} = \max(0,\,W_k + S_k - A_{k+1})$ aus denselben Zufallszahlen Kunde für Kunde dieselben
 Wartezeiten ohne Ereignisliste.
 
-Implementiert in `mm1_formulas.py` (Formeln), `mm1_simulation.py` (Ereignissimulation, Lindley-Rekursion, Generator),
+Implementiert in `mm1_formulas.py` (Formeln), `mm1_simulation.py` (Ereignisdiskrete Simulation, Lindley-Rekursion, Generator),
 `mm1_evaluation.py` (Kennzahlen, Verteilungen, Messreihen-Funktionen), `generate_precomputed.py` (vorgerechnete
 Messreihen).
         """

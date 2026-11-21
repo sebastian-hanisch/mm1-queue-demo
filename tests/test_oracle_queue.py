@@ -1,5 +1,5 @@
 """Orakel mit anderem Rechenweg: (1) P(Wq > t) als Mischung von Erlang-Verteilungen über die Gleichgewichtsverteilung der abgeschnittenen Kette (statt der Formel ρ·e^{−(μ−λ)t}) und
-Pollaczek-Khinchine über E[S²]; (2) die Ereignissimulation gegen eine Kunde-für-Kunde-Rechnung in absoluten Zeiten (Start = max(Ankunft, Abgang des Vorgängers)) samt Flächen unter N(t),
+Pollaczek-Khinchine über E[S²]; (2) die ereignisdiskrete Simulation gegen eine Kunde-für-Kunde-Rechnung in absoluten Zeiten (Start = max(Ankunft, Abgang des Vorgängers)) samt Flächen unter N(t),
 Zeit je Zustand, Wartezeit-Anteilen und Treppenkurve, mit den Zufallszahlen der Demo, aber ohne Ereignisliste."""
 
 import math

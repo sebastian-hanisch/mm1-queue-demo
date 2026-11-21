@@ -121,7 +121,7 @@ def compare_services(rho_pct, service_min, n_customers, seed):
 def estimator_study(rho_pct, n_customers, reps, seed_base, service_min=3):
     """Wartezeit-Schätzer über `reps` unabhängige Läufe (leeres System am Start, alle Kunden zählen): Mittel der
     Schätzwerte, Abweichung vom exakten Wq in Prozent (Startverzerrung) und relative Standardabweichung eines Laufs.
-    Rechnet mit der Lindley-Rekursion (liefert Kunde für Kunde dieselben Wartezeiten wie die Ereignissimulation,
+    Rechnet mit der Lindley-Rekursion (liefert Kunde für Kunde dieselben Wartezeiten wie die ereignisdiskrete Simulation,
     ist aber schneller; belegt in tests/test_simulation.py). Nur für ρ < 1."""
     lam, mu = rates(rho_pct, service_min)
     exact = F.stationary_metrics(lam, mu)["Wq"]
