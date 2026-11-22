@@ -164,7 +164,7 @@ def test_every_limit_names_a_follow_up_piece():
     at = _run()
     table = next(m.value for m in at.markdown if "Wer setzt an" in m.value)
     for name in ("Pollaczek-Khinchine", "Erlang C", "Power-of-d", "Erlang B", "Splitting", "Erlang A", "Halfin-Whitt",
-                 "zeitvariable Ankünfte", "Prioritätsklassen", "Jackson-Netze", "Simulationsanalyse"):
+                 "zeitvariable Ankünfte", "Prioritätsklassen", "Jackson-Netze", "Output-Analyse"):
         assert name in table, name
     assert "geplant" not in table      # die Linie wird erst vollständig veröffentlicht, kein Status-Zusatz
 

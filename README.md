@@ -99,10 +99,10 @@ Jede dieser Annahmen hebt ein Folgestück der Linie auf:
 | Ein Server | [M/M/c (Erlang C)](https://github.com/sebastian-hanisch/mmc-queue-demo), [Power-of-d-Choices](https://github.com/sebastian-hanisch/power-of-d-demo); mehrere Server mit Markov-Kette bereits in `ems_demo` |
 | Unbegrenzte Schlange | [M/M/c/c (Erlang B)](https://github.com/sebastian-hanisch/erlang-b-demo), [seltene Ereignisse (Splitting)](https://github.com/sebastian-hanisch/splitting-demo) |
 | Unendliche Geduld | [Erlang A](https://github.com/sebastian-hanisch/erlang-a-demo) |
-| Konstante Ankunftsrate | [Wurzel-Personalregel (Halfin-Whitt)](https://github.com/sebastian-hanisch/square-root-staffing-demo), [zeitvariable Ankünfte](https://github.com/sebastian-hanisch/time-varying-arrivals-demo) |
+| Konstante Ankunftsrate | [Square-Root-Staffing (Halfin-Whitt)](https://github.com/sebastian-hanisch/square-root-staffing-demo), [zeitvariable Ankünfte](https://github.com/sebastian-hanisch/time-varying-arrivals-demo) |
 | Alle Lkw gleich wichtig | [Prioritätsklassen](https://github.com/sebastian-hanisch/priority-queue-demo) |
 | Ein einziger Halt | [Jackson-Netze](https://github.com/sebastian-hanisch/jackson-network-demo) |
-| Ein fester Simulationslauf ohne Intervalle | [Simulationsanalyse (Warm-up, Konfidenzintervalle)](https://github.com/sebastian-hanisch/output-analysis-demo) |
+| Ein fester Simulationslauf ohne Intervalle | [Output-Analyse (Warm-up, Konfidenzintervalle)](https://github.com/sebastian-hanisch/output-analysis-demo) |
 
 Der Baum zeigt dieselben Folgestücke in ihrer Abhängigkeit:
 
@@ -111,7 +111,7 @@ M/M/1 (diese Demo)                                           [gebaut: mm1-queue-
  ├─ Ereignisdiskrete Simulation (Warm-up, Konfidenz)
  ├─ M/M/c Erlang C (mehrere Server, Pooling)
  │    ├─ Erlang A (Abwanderung)
- │    │    └─ Halfin-Whitt / Wurzel-Personalregel
+ │    │    └─ Halfin-Whitt / Square-Root-Staffing
  │    │         └─ Zeitvariable Ankünfte (MOL, ISA)
  │    └─ Power-of-d-Choices (viele Spuren)
  ├─ M/M/c/c Erlang B (Verlustsystem)
