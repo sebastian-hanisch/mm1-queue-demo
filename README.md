@@ -51,15 +51,15 @@ Alle Zahlen stehen in `tests/test_claims.py`; Zeiten bei 3 min mittlerer Abferti
 | Frage | Befund |
 |---|---|
 | Was sagt die Formel? | ρ = 50 %: im Mittel 1 Lkw im System, 3 min Wartezeit. ρ = 90 %: **9 Lkw, 27 min**. ρ = 97 %: **32.3 Lkw, 97 min**. |
-| Was bringt mehr Kapazität? | Bei ρ = 90 % senkt eine um 10 % schnellere Abfertigung (ρ → 81.8 %) die Schlange von 9.0 auf **4.5** Lkw (−50 %). |
+| Was bringt mehr Kapazität? | Bei ρ = 90 % senkt eine um 10 % schnellere Abfertigung (ρ → 81.8 %) die mittlere Zahl der Lkw im System (wartend und in Abfertigung) von 9.0 auf **4.5** (−50 %). |
 | Gilt Little's Gesetz im Lauf? | **Exakt** auf jedem simulierten Pfad, auch bei Überlast (Fläche unter N(t) = Summe der Verweilzeiten). |
 | Stimmen ereignisdiskrete Simulation und Lindley-Rekursion überein? | Ja, Kunde für Kunde (Abweichung < 10⁻⁶ min). |
 | Wie weit liegt ein Einzellauf von der Formel? | Standardfall (Seed 35, 10 000 Lkw): **7.73 statt 9.00** Lkw (−14 %), Wartezeit 23.0 statt 27.0 min (−15 %). Das ist typisch, kein Ausreißer (nächste Zeile). |
 | Wie stark streut ein Lauf? | Relative Standardabweichung der Wartezeit bei 10 000 Lkw: ρ = 50 % **±5 %**, ρ = 90 % **±18 %**, ρ = 97 % **±51 %**. Mit 50 000 Lkw: ρ = 90 % ±10 %, ρ = 97 % ±30 %. |
-| Unterschätzt der leere Start die Schlange? | Bei ρ = 97 % ja: im Mittel **−47 %** bei 1 000 Lkw, −11 % bei 10 000, bei 50 000 nicht mehr vom Rauschen zu trennen. Bei ρ = 50 % liegt sie in jeder Lauflänge unter 5 %. |
+| Unterschätzt der leere Start die Wartezeit? | Bei ρ = 97 % ja: im Mittel **−47 %** bei 1 000 Lkw, −11 % bei 10 000, bei 50 000 nicht mehr vom Rauschen zu trennen. Bei ρ = 50 % liegt die Abweichung in jeder Lauflänge unter 5 %. |
 | Wie lang muss ein Lauf sein (±1 %, 95 %)? | Rund **1.0 Mio.** Lkw bei ρ = 50 %, 6 Mio. bei 80 %, **19 Mio.** bei 90 %, 67 Mio. bei 95 %, **1.5 Mrd.** bei 99 % (300 Läufe à 1 Mio. Lkw, Messunsicherheit rund ±8 %, 1σ; die exakte asymptotische Varianz gibt 1.1 Mio., 4.7 Mio., 17 Mio., 65 Mio., 1.55 Mrd.). Zwischen 50 % und 99 % liegt etwa das 1 400-Fache. |
 | Folgen die simulierten Mittel der Formelkurve? | Ja: 200 Läufe à 50 000 Lkw je Auslastung liegen innerhalb von vier Standardfehlern (plus 2 % Startverzerrung) an der Formel; die Fehlerbalken wachsen nahe 100 % stark. |
-| Feste statt exponentielle Abfertigung? | Wartezeit **genau halb so groß** (Formel); simuliert bei ρ = 50 %: 1.50 gegen 3.01 min (fünf Seeds à 100 000 Lkw). Little's Gesetz gilt in beiden Fällen. |
+| Feste statt exponentielle Abfertigung? | Wartezeit **genau halb so groß** (Formel); simuliert bei ρ = 50 %: 1.50 gegen 3.01 min (fünf Seeds à 100 000 Lkw, beide Varianten mit denselben Ankunftszeiten). Little's Gesetz gilt in beiden Fällen. |
 
 ## Befunde und Korrekturen gegenüber dem Plan
 
@@ -161,12 +161,12 @@ Grenzen, Würfel-Knopf) und `test_claims.py` für jede Zahl dieser README.
 
 ## Literatur
 
-- Little, J. D. C. (1961): A Proof for the Queuing Formula: L = λW. *Operations Research* 9(3), 383–387.
-- Lindley, D. V. (1952): The theory of queues with a single server. *Mathematical Proceedings of the Cambridge Philosophical
-  Society* 48(2), 277–289.
-- Kendall, D. G. (1953): Stochastic Processes Occurring in the Theory of Queues and their Analysis by the Method of the
-  Imbedded Markov Chain. *Annals of Mathematical Statistics* 24(3), 338–354 (Kendall-Notation).
-- Wolff, R. W. (1982): Poisson Arrivals See Time Averages. *Operations Research* 30(2), 223–231.
+- Adan, I., Resing, J. (2015): [Queueing Systems](https://www.win.tue.nl/~iadan/queueing.pdf), Skript der TU Eindhoven.
+  Kendall-Notation (§3.1), Little's Gesetz (§3.4), PASTA (§3.5), M/M/1 (Kapitel 4), Lindley-Rekursion (§7.5),
+  Pollaczek-Khinchine (§7.6, §7.7). Für Little's Gesetz nennt das Skript J. D. C. Little (1961), für PASTA R. W. Wolff
+  (1982); diese beiden Originale sind hier nach dem Skript zitiert.
+- Whitt, W. (1989): [Planning Queueing Simulations](https://www.columbia.edu/~ww2040/Planning1989.pdf), *Management
+  Science* 35(11), 1341–1366 (Gleichung (24): asymptotische Varianz der mittleren Wartezeit in der M/M/1-Schlange).
 
 ## Lokal ausführen
 

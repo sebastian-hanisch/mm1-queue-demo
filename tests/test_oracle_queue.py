@@ -54,7 +54,8 @@ def _naive(lam, mu, n, seed, service):
     for _ in range(n):
         t += rng.expovariate(lam)
         arr.append(t)
-        svc.append(rng.expovariate(mu) if service == S.SERVICE_EXP else 1 / mu)
+        drawn = rng.expovariate(mu)                      # auch bei fester Dauer: ein Zug je Kunde
+        svc.append(drawn if service == S.SERVICE_EXP else 1 / mu)
     start, dep, free = [], [], 0.0
     for k in range(n):
         s = max(arr[k], free)

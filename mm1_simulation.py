@@ -83,9 +83,11 @@ class SimResult:
 
 
 def draw_service(rng, mu, service):
-    """Eine Bedienzeit: exponentiell mit Mittel 1/μ oder fest 1/μ (bei fester Dauer wird KEINE Zufallszahl gezogen -
-    die Zwischenankunftszeiten bleiben dadurch in beiden Fällen dieselben Zahlen)."""
-    return rng.expovariate(mu) if service == SERVICE_EXP else 1.0 / mu
+    """Eine Bedienzeit: exponentiell mit Mittel 1/μ oder fest 1/μ. Auch bei fester Dauer wird eine Zufallszahl gezogen
+    (und verworfen): Nur so verbraucht jeder Kunde gleich viele Zahlen, und die Zwischenankunftszeiten sind in beiden
+    Fällen dieselben."""
+    drawn = rng.expovariate(mu)
+    return drawn if service == SERVICE_EXP else 1.0 / mu
 
 
 class _State:

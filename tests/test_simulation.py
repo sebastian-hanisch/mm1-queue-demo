@@ -69,19 +69,12 @@ def test_same_seed_same_result_different_seed_different_result():
     assert a.waits == b.waits and a.waits != c.waits
 
 
-def test_fixed_service_draws_no_service_random_numbers():
-    """Bei fester Bedienzeit sind die Zwischenankunftszeiten dieselben wie bei exponentieller (gleicher Zufallsstrom
-    für die Ankünfte), sonst wäre der Vergleich in `compare_services` nicht fair."""
-    class Counting(S.SplitMix64):
-        calls = 0
+def test_fixed_service_keeps_the_same_arrival_times():
+    """Feste Bedienzeit: die Ankunftszeiten sind dieselben wie bei exponentieller (je Kunde wird gleich viel gezogen),
+    sonst vergliche `compare_services` zwei verschiedene Ankunftsfolgen."""
+    def arrivals(service):
+        traj = S.simulate(0.3, 1 / 3, 500, 3, service, record=True).trajectory
+        return [t for (_, before), (t, after) in zip(traj, traj[1:]) if after > before]
 
-        def next(self):
-            Counting.calls += 1
-            return super().next()
-
-    Counting.calls = 0
-    S.simulate(0.3, 1 / 3, 100, 0, S.SERVICE_FIXED, rng=Counting(3))
-    fixed_calls = Counting.calls
-    Counting.calls = 0
-    S.simulate(0.3, 1 / 3, 100, 0, S.SERVICE_EXP, rng=Counting(3))
-    assert Counting.calls == 2 * fixed_calls - 1 or Counting.calls > fixed_calls
+    assert len(arrivals(S.SERVICE_EXP)) == 500
+    assert arrivals(S.SERVICE_FIXED) == arrivals(S.SERVICE_EXP)

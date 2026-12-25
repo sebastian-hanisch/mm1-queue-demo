@@ -281,7 +281,7 @@ st.info(
     f"Bei ρ = 50 % genügen rund {req[50]['n_for_1pct'] / 1e6:.1f} Mio. Lkw, bei ρ = 90 % rund "
     f"{req[90]['n_for_1pct'] / 1e6:.0f} Mio., bei ρ = 99 % rund {req[99]['n_for_1pct'] / 1e9:.1f} Mrd. Für gleiche "
     f"Genauigkeit braucht ρ = 99 % also etwa das {round(req[99]['n_for_1pct'] / req[50]['n_for_1pct'], -2):.0f}-Fache an "
-    "Lkw wie ρ = 50 %, und kurze Läufe unterschätzen die Schlange zusätzlich (Startverzerrung). Das Gate-Modell ist dabei das "
+    "Lkw wie ρ = 50 %, und kurze Läufe unterschätzen die Wartezeit zusätzlich (Startverzerrung). Das Gate-Modell ist dabei das "
     "einfachste überhaupt - bei komplexeren Systemen gilt dasselbe, nur ohne Formel zum Gegenprüfen."
 )
 
@@ -304,7 +304,7 @@ else:
         f"Little's Gesetz stimmt in beiden Läufen (Abweichung {svc['exp']['little_gap']:.1e} bzw. "
         f"{svc['fest']['little_gap']:.1e}). Die Wartezeit bei fester Dauer ist die **Hälfte** der M/M/1-Wartezeit "
         f"(Formel: {_min(svc['md1_formula_wq'])} statt {_min(svc['mm1_formula_wq'])}); der Einzellauf zeigt "
-        f"{_min(svc['fest']['wq'])} gegen {_min(svc['exp']['wq'])}. Nicht der Mittelwert der Abfertigungsdauer entscheidet "
+        f"{_min(svc['fest']['wq'])} gegen {_min(svc['exp']['wq'])}. Nicht nur der Mittelwert der Abfertigungsdauer entscheidet "
         "über die Schlange, sondern auch ihre **Streuung**."
     )
 
